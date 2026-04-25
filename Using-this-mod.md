@@ -25,3 +25,5 @@ side = "BOTH"
 - To increase performance because of there being less code to index
 - To save storage
 - To use my mods ONLY public API.
+If using a local .jar then remove the repo block and use implementation files(filepath)
+But if building the file manually then do NOT turn on caching, it breaks the gradlew env.
