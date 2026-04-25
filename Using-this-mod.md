@@ -19,3 +19,9 @@ versionRange = "[${footlib_version},)" # you can change this
 ordering = "NONE" # you can change this
 side = "BOTH"
 ```
+# Why use this mod
+- To use Utils to remove some repetitive code
+- To make simpler and less code
+- To increase performance because of there being less code to index
+- To save storage
+- To use my mods ONLY public API.
