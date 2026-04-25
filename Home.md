@@ -1,4 +1,4 @@
-# How to use this mod (this is a Util + API mod)
+# How to use this mod
 
 **build.gradle**
 ```
