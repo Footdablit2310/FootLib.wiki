@@ -1,0 +1,1 @@
+This neoforge mod is a Util + API mod and this only works in neoforge for now, Fabric may become avialble in the future.
