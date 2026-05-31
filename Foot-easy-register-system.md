@@ -11,7 +11,7 @@ Nothing is generated unless the modder explicitly opts in.
   <li><code>.datagen()</code></li>
   <li><code>.recipe(...)</code></li>
   <li><code>.creativeTab()</code> and <code>.creativeTab(tab)</code></li>
-  <li>Automatic naming (<code>SnakeToCamelCase</code>)</li>
+  <li>Automatic naming (<code>SnakeToPascalCase</code>)</li>
   <li>How FER integrates with your existing datagen suite</li>
 </ul>
 
@@ -39,11 +39,11 @@ Nothing is generated unless the modder explicitly opts in.
   <li>(if fluid) bucket model</li>
 </ul>
 
-<p>All using the registry name converted via <code>SnakeToCamelCase</code>:</p>
+<p>All using the registry name converted via <code>SnakeToPascalCase</code>:</p>
 
-<pre><code>copper_ingot → CopperIngot
-machine_casing → MachineCasing
-bio_oil_bucket → BioOilBucket
+<pre><code>copper_ingot → Copper Ingot
+machine_casing → Machine Casing
+bio_oil_bucket → Bio Oil Bucket
 </code></pre>
 
 <hr>
@@ -119,7 +119,7 @@ bio_oil_bucket → BioOilBucket
   <li><code>loot_tables/blocks/machine_casing.json</code></li>
   <li><code>recipes/machine_casing.json</code></li>
   <li>Language entry:
-    <pre><code>"block.modid.machine_casing": "MachineCasing"</code></pre>
+    <pre><code>"block.modid.machine_casing": "Machine Casing"</code></pre>
   </li>
   <li>Creative tab entry</li>
 </ul>
@@ -150,13 +150,13 @@ bio_oil_bucket → BioOilBucket
 
 <hr>
 
-<h2>6. Automatic Naming (SnakeToCamelCase)</h2>
+<h2>6. Automatic Naming (SnakeToPascalCase)</h2>
 
 <p>FootLib automatically converts snake_case registry names into readable English names:</p>
 
-<pre><code>copper_ingot → CopperIngot
-bio_oil_bucket → BioOilBucket
-machine_casing → MachineCasing
+<pre><code>copper_ingot → Copper Ingot
+bio_oil_bucket → Bio Oil Bucket
+machine_casing → Machine Casing
 </code></pre>
 
 <p>This is used for:</p>
@@ -222,7 +222,60 @@ machine_casing → MachineCasing
 
 <hr>
 
-<h2>8. Summary</h2>
+<h2>8. Required Imports</h2>
+
+<p>Below is a complete list of imports commonly required when using FootLib’s datagen and recipe integration.</p>
+
+<h3>8.1 Recipe Builders</h3>
+<pre><code>import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.data.recipes.RecipeCategory;
+</code></pre>
+
+<h3>8.2 Items, Blocks, Fluids</h3>
+<pre><code>import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.FlowingFluid;
+</code></pre>
+
+<h3>8.3 NeoForge Registry + DeferredHolder</h3>
+<pre><code>import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+</code></pre>
+
+<h3>8.4 Creative Tabs</h3>
+<pre><code>import net.minecraft.world.item.CreativeModeTab;
+</code></pre>
+
+<h3>8.5 Datagen Providers (if writing your own)</h3>
+<pre><code>import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.models.BlockStateProvider;
+import net.minecraft.data.models.ItemModelProvider;
+import net.minecraft.data.tags.BlockTagsProvider;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.data.recipes.RecipeProvider;
+</code></pre>
+
+<h3>8.6 Language Provider</h3>
+<pre><code>import net.minecraft.data.languages.LanguageProvider;
+</code></pre>
+
+<h3>8.7 Utility</h3>
+<pre><code>import net.minecraft.resources.ResourceLocation;
+import java.util.function.Consumer;
+</code></pre>
+
+<hr>
+
+<h2>9. Summary</h2>
 
 <p>FootLib’s datagen system is:</p>
 <ul>
