@@ -1,3 +1,32 @@
+# FootEasyRegisterSystem — Creative Tabs
+
+> NeoForge 21.1.248 (Minecraft 1.21.1)
+
+---
+
+## Quick Start
+
+Create one `FootEasyRegisterSystem` instance per mod. The constructor subscribes all internal `DeferredRegister`s to the mod event bus automatically.
+
+```java
+@Mod("mymod")
+public class MyMod {
+    public static final String MOD_ID = "mymod";
+
+    public static final FootEasyRegisterSystem REG = new FootEasyRegisterSystem(
+        MOD_ID,
+        FMLJavaModLoadingContext.get().getModEventBus(),
+        "My Mod"   // visualName — used for auto-generated tab translations
+    );
+
+    public MyMod(IEventBus modEventBus) {
+        // Your registration code goes here
+    }
+}
+```
+
+---
+
 ## Registering a Custom Creative Tab
 
 ### 1. Register your items first
