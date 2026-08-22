@@ -12,15 +12,26 @@ Create one `FootEasyRegisterSystem` instance per mod. The constructor subscribes
 @Mod("mymod")
 public class MyMod {
     public static final String MOD_ID = "mymod";
-
-    public static final FootEasyRegisterSystem REG = new FootEasyRegisterSystem(
-        MOD_ID,
-        FMLJavaModLoadingContext.get().getModEventBus(),
-        "My Mod"   // visualName — used for auto-generated tab translations
-    );
+    
+    // If you need static access, assign in the constructor
+    public static FootEasyRegisterSystem REG;
 
     public MyMod(IEventBus modEventBus) {
-        // Your registration code goes here
+        REG = new FootEasyRegisterSystem(MOD_ID, modEventBus, "My Mod");
+
+        // 1. Register items
+        var myItem = REG.item("my_item", () -> new Item(new Item.Properties())).build();
+
+        // 2. Defer to custom tab BEFORE registering the tab
+        REG.addToTab("main_tab", () -> new ItemStack(myItem.get()));
+
+        // 3. Register the tab
+        REG.registerCreativeTab(new TabConfig(
+            "main_tab",
+            Component.translatable("itemGroup.mymod.main_tab"),
+            () -> new ItemStack(Items.DIAMOND),
+            false, 0, List.of(), List.of(), null
+        ));
     }
 }
 ```
