@@ -77,36 +77,21 @@ bio_oil_bucket → Bio Oil Bucket
 
 <hr>
 
-# FootEasyRegisterSystem — Creative Tabs
+<h2>3. Creative Tab Integration</h2>
 
-> NeoForge 21.1.248 (Minecraft 1.21.1)
+<p>FER supports two variants.</p>
 
----
+<h3>3.1 Use FER’s active creative tab</h3>
 
-## Quick Start
+<pre><code>.creativeTab()</code></pre>
 
-Create one `FootEasyRegisterSystem` instance per mod. The constructor subscribes all internal `DeferredRegister`s to the mod event bus automatically.
+<p>This requires a FER creative tab to exist. If none exists, an error is thrown.</p>
 
-```java
-@Mod("mymod")
-public class MyMod {
-    public static final String MOD_ID = "mymod";
+<h3>3.2 Use a specific vanilla tab</h3>
 
-    public static final FootEasyRegisterSystem REG = new FootEasyRegisterSystem(
-        MOD_ID,
-        FMLJavaModLoadingContext.get().getModEventBus(),
-        "My Mod"   // visualName — used for auto-generated tab translations
-    );
+<pre><code>.creativeTab(CreativeModeTab.TOOLS_AND_UTILITIES)</code></pre>
 
-    public MyMod(IEventBus modEventBus) {
-        // Your registration code goes here
-    }
-}
-```
-
----
-
-
+<p>This always works and does not depend on FER’s tab system.</p>
 
 <hr>
 
