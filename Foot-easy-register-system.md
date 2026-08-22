@@ -78,20 +78,7 @@ bio_oil_bucket → Bio Oil Bucket
 <hr>
 
 <h2>3. Creative Tab Integration</h2>
-
-<p>FER supports two variants.</p>
-
-<h3>3.1 Use FER’s active creative tab</h3>
-
-<pre><code>.creativeTab()</code></pre>
-
-<p>This requires a FER creative tab to exist. If none exists, an error is thrown.</p>
-
-<h3>3.2 Use a specific vanilla tab</h3>
-
-<pre><code>.creativeTab(CreativeModeTab.TOOLS_AND_UTILITIES)</code></pre>
-
-<p>This always works and does not depend on FER’s tab system.</p>
+This has been moved to a dedicated page due to increasing complexity.
 
 <hr>
 
